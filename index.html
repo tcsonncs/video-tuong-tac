@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kho Video Bài Tập Tương Tác · TS. Trịnh Công Sơn</title>
+<style>
+  :root {
+    --bg: #FAF8F3;
+    --card: #FFFFFF;
+    --navy: #1E3A5F;
+    --navy-dark: #152C4A;
+    --gold: #F59E0B;
+    --gold-soft: #FEF3C7;
+    --ink: #1E293B;
+    --muted: #64748B;
+    --border: #E2D9C5;
+    --c4: #7C3AED; --c4-bg: #EDE9FE;
+    --c6: #1D4ED8; --c6-bg: #DBEAFE;
+    --c7: #0F766E; --c7-bg: #CCFBF1;
+    --c9: #C2410C; --c9-bg: #FFEDD5;
+    --green: #15803D; --green-bg: #DCFCE7;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.5; min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+    color: #fff; padding: 26px 18px 22px; border-bottom: 4px solid var(--gold);
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  .brand { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+  .badge-tcs {
+    background: var(--gold); color: var(--navy-dark); font-weight: 900;
+    padding: 8px 14px; border-radius: 14px; font-size: 16px; letter-spacing: .5px;
+  }
+  header h1 { font-size: clamp(21px, 4vw, 28px); font-weight: 800; }
+  header p { color: #CBD5E1; font-size: 14.5px; margin-top: 4px; }
+
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+    justify-content: space-between; margin: 22px 0 16px;
+  }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tab {
+    min-height: 48px; padding: 0 18px; border-radius: 999px; border: 2px solid var(--border);
+    background: var(--card); color: var(--ink); font-size: 15px; font-weight: 700;
+    cursor: pointer; transition: all .15s;
+  }
+  .tab:hover { border-color: var(--navy); }
+  .tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .tab .cnt {
+    display: inline-block; margin-left: 6px; padding: 1px 8px; border-radius: 999px;
+    font-size: 12.5px; background: rgba(0,0,0,0.08);
+  }
+  .tab.active .cnt { background: var(--gold); color: var(--navy-dark); }
+
+  #search {
+    min-height: 48px; padding: 0 16px; border-radius: 14px; border: 2px solid var(--border);
+    background: var(--card); font-size: 15px; color: var(--ink); width: min(100%, 280px);
+    outline: none;
+  }
+  #search:focus { border-color: var(--navy); }
+
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 20px;
+  }
+  .stat {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 16px;
+    padding: 12px 14px; cursor: pointer; transition: transform .12s, border-color .15s;
+  }
+  .stat:hover { transform: translateY(-2px); border-color: var(--navy); }
+  .stat .label { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .stat .num { font-size: 24px; font-weight: 900; margin-top: 2px; }
+  .s4 .num { color: var(--c4); } .s6 .num { color: var(--c6); }
+  .s7 .num { color: var(--c7); } .s9 .num { color: var(--c9); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+  .card {
+    background: var(--card); border: 2px solid var(--border); border-radius: 20px;
+    padding: 18px; display: flex; flex-direction: column; gap: 10px;
+    box-shadow: 0 6px 20px rgba(30,58,95,0.06);
+  }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .gpill { font-size: 12.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; }
+  .g4 { background: var(--c4-bg); color: var(--c4); }
+  .g6 { background: var(--c6-bg); color: var(--c6); }
+  .g7 { background: var(--c7-bg); color: var(--c7); }
+  .g9 { background: var(--c9-bg); color: var(--c9); }
+  .meta { font-size: 13px; font-weight: 600; color: var(--muted); }
+  .card h2 { font-size: 18px; font-weight: 800; color: var(--navy-dark); line-height: 1.35; }
+  .card p { font-size: 14.5px; color: #334155; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 8px;
+    background: #F1F5F9; color: #475569;
+  }
+  .btn-open {
+    min-height: 48px; display: flex; align-items: center; justify-content: center; gap: 8px;
+    background: var(--navy); color: #fff; text-decoration: none; font-weight: 800;
+    font-size: 15.5px; border-radius: 14px; margin-top: 4px; transition: background .15s;
+  }
+  .btn-open:hover { background: var(--navy-dark); }
+  .empty {
+    grid-column: 1 / -1; background: var(--card); border: 2px dashed var(--border);
+    border-radius: 18px; padding: 32px 18px; text-align: center; color: var(--muted);
+    font-size: 15.5px; font-weight: 600;
+  }
+  footer {
+    margin: 34px 0 24px; text-align: center; font-size: 13.5px; color: var(--muted);
+  }
+  footer a { color: var(--navy); font-weight: 700; text-decoration: none; }
+  @media (max-width: 640px) {
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    #search { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="badge-tcs">TCS</div>
+      <div>
+        <h1>Kho Video Bài Tập Tương Tác</h1>
+        <p>TS. Trịnh Công Sơn · Xem lời giảng trực quan &amp; tự dừng trả lời câu hỏi nhanh trên điện thoại</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="controls">
+    <div class="tabs" id="tabs"></div>
+    <input id="search" type="search" placeholder="Tìm bài học, dạng toán…" aria-label="Tìm video">
+  </div>
+
+  <div class="stats" id="stats"></div>
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    Kho học liệu Toán trực quan của <strong>TS. Trịnh Công Sơn</strong> ·
+    <a href="https://tcsonncs.github.io/" target="_blank" rel="noopener">tcsonncs.github.io</a>
+  </footer>
+</main>
+
+<script src="data.js"></script>
+<script>
+(function () {
+  const list = Array.isArray(window.VIDEO_LIST) ? window.VIDEO_LIST : [];
+  const GRADES = [
+    { key: "all", label: "Tất cả" },
+    { key: "4", label: "Lớp 4", sub: "Con Thầy", cls: "s4" },
+    { key: "6", label: "Lớp 6", sub: "Dạy thêm", cls: "s6" },
+    { key: "7", label: "Lớp 7", sub: "Dạy thêm", cls: "s7" },
+    { key: "9", label: "Lớp 9", sub: "Dạy thêm", cls: "s9" }
+  ];
+  let curGrade = "all", query = "";
+
+  const tabsEl = document.getElementById("tabs");
+  const statsEl = document.getElementById("stats");
+  const gridEl = document.getElementById("grid");
+  const searchEl = document.getElementById("search");
+
+  function countOf(g) {
+    return g === "all" ? list.length : list.filter(v => String(v.grade) === g).length;
+  }
+
+  function renderTabs() {
+    tabsEl.innerHTML = "";
+    GRADES.forEach(g => {
+      const b = document.createElement("button");
+      b.className = "tab" + (curGrade === g.key ? " active" : "");
+      b.innerHTML = `${g.label}<span class="cnt">${countOf(g.key)}</span>`;
+      b.onclick = () => { curGrade = g.key; render(); };
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function renderStats() {
+    statsEl.innerHTML = "";
+    GRADES.filter(g => g.key !== "all").forEach(g => {
+      const d = document.createElement("div");
+      d.className = `stat ${g.cls}`;
+      d.innerHTML = `<div class="label">${g.label} · ${g.sub}</div><div class="num">${countOf(g.key)} video</div>`;
+      d.onclick = () => { curGrade = g.key; render(); };
+      statsEl.appendChild(d);
+    });
+  }
+
+  function renderGrid() {
+    const q = query.trim().toLowerCase();
+    const filtered = list.filter(v => {
+      const okG = curGrade === "all" || String(v.grade) === curGrade;
+      const hay = `${v.title} ${v.desc} ${(v.tags || []).join(" ")} lớp ${v.grade}`.toLowerCase();
+      return okG && (!q || hay.includes(q));
+    });
+    gridEl.innerHTML = "";
+    if (!filtered.length) {
+      gridEl.innerHTML = `<div class="empty">Chưa có video nào ở mục này. Khi Thầy soạn bài mới, em sẽ thêm vào đây ngay ạ!</div>`;
+      return;
+    }
+    filtered.forEach(v => {
+      const card = document.createElement("article");
+      card.className = "card";
+      const tags = (v.tags || []).map(t => `<span class="tag">${t}</span>`).join("");
+      card.innerHTML = `
+        <div class="card-top">
+          <span class="gpill g${v.grade}">Lớp ${v.grade}</span>
+          <span class="meta">⏱ ${v.duration} · ❓ ${v.quizCount || 0} câu hỏi · ${v.date || ""}</span>
+        </div>
+        <h2>${v.title}</h2>
+        <p>${v.desc}</p>
+        <div class="tags">${tags}</div>
+        <a class="btn-open" href="${v.url}">▶ Mở video tương tác</a>
+      `;
+      gridEl.appendChild(card);
+    });
+  }
+
+  function render() { renderTabs(); renderStats(); renderGrid(); }
+  searchEl.addEventListener("input", e => { query = e.target.value; renderGrid(); });
+  render();
+})();
+</script>
+</body>
+</html>
